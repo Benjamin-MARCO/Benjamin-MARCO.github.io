@@ -106,14 +106,14 @@ a {
    5. EN-TÊTE ET NAVIGATION
 ========================================= */
 
+
 .site-header {
-position: fixed;
-top: 0;
-left: 0;
-right: 0;
-width: 100%;
-z-index: 1000;
-  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
 
   min-height: 85px;
   padding: 0 8%;
@@ -127,6 +127,7 @@ z-index: 1000;
 
   transition: background var(--transition);
 }
+
 
 .logo {
   font-size: 23px;
