@@ -1,0 +1,782 @@
+
+/* =========================================
+   1. IDENTITÉ VISUELLE
+========================================= */
+
+:root {
+  --color-purple: #782BFF;
+  --color-purple-light: #B66BFF;
+  --color-blue: #176BFF;
+  --color-blue-light: #579BFF;
+
+  --gradient-main: linear-gradient(
+    110deg,
+    var(--color-purple),
+    var(--color-blue)
+  );
+
+  --gradient-light: linear-gradient(
+    110deg,
+    var(--color-purple-light),
+    var(--color-blue-light)
+  );
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+
+  --transition: 0.3s ease;
+}
+
+/* =========================================
+   2. BASE DU SITE
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-wrapper {
+  min-height: 100vh;
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+/* =========================================
+   3. MODE SOMBRE
+========================================= */
+
+.site-wrapper.dark {
+  --background: #08080D;
+  --surface: #11111B;
+  --surface-hover: #191929;
+
+  --text: #F5F5FA;
+  --muted: #A5A5B5;
+
+  --border: rgba(166, 130, 255, 0.15);
+  --shadow: rgba(0, 0, 0, 0.3);
+
+  background: var(--background);
+  color: var(--text);
+}
+
+/* =========================================
+   4. MODE CLAIR
+========================================= */
+
+.site-wrapper.light {
+  --background: #F7F6FC;
+  --surface: #FFFFFF;
+  --surface-hover: #F0ECFF;
+
+  --text: #171326;
+  --muted: #716D82;
+
+  --border: rgba(120, 43, 255, 0.16);
+  --shadow: rgba(45, 25, 90, 0.08);
+
+  background: var(--background);
+  color: var(--text);
+}
+
+/* =========================================
+   5. EN-TÊTE ET NAVIGATION
+========================================= */
+
+.site-header {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+width: 100%;
+z-index: 1000;
+  z-index: 10;
+
+  min-height: 85px;
+  padding: 0 8%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+
+  transition: background var(--transition);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo span {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.7;
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.router-link-active {
+  color: var(--color-purple-light);
+  opacity: 1;
+}
+
+/* =========================================
+   6. BOUTON MODE CLAIR / SOMBRE
+========================================= */
+
+.theme-button {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid var(--color-purple);
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.theme-button:hover {
+  background: var(--gradient-main);
+  color: white;
+  transform: rotate(15deg);
+  box-shadow: 0 0 20px rgba(120, 43, 255, 0.35);
+}
+
+/* =========================================
+   7. BOUTONS GÉNÉRAUX
+========================================= */
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 23px;
+  border-radius: var(--radius-small);
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: var(--transition);
+}
+
+.primary-button {
+  background: var(--gradient-main);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(120, 43, 255, 0.3);
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--color-purple);
+}
+
+.secondary-button:hover {
+  background: var(--gradient-main);
+  color: #FFFFFF;
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   8. CARTES ET BLOCS
+========================================= */
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  background: var(--surface-hover);
+  border-color: var(--color-purple);
+  box-shadow: 0 12px 35px var(--shadow);
+}
+
+/* =========================================
+   9. TITRES ET TEXTES
+========================================= */
+
+.gradient-text {
+  background: var(--gradient-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-label {
+  color: var(--color-purple-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+/* =========================================
+   10. PIED DE PAGE
+========================================= */
+
+.site-footer {
+  padding: 30px 8%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   11. ANIMATIONS
+========================================= */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease both;
+}
+
+/* =========================================
+   12. RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .site-header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .navigation {
+    gap: 20px;
+  }
+
+  .site-footer {
+    padding: 25px 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    min-height: auto;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE GLOBAL DU PORTFOLIO
+========================================= */
+
+/* Évite les débordements horizontaux */
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* =========================================
+   TABLETTES
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .site-header {
+    padding: 0 5%;
+    gap: 20px;
+  }
+
+  .navigation {
+    gap: 20px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .site-footer {
+    padding: 25px 5%;
+  }
+}
+
+/* =========================================
+   TÉLÉPHONES
+========================================= */
+
+@media (max-width: 767px) {
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .theme-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .site-footer {
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   PETITS TÉLÉPHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+
+  .navigation {
+    gap: 5px;
+  }
+
+  .site-footer {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   TÉLÉPHONE HORIZONTAL
+========================================= */
+
+@media (max-width: 950px)
+  and (max-height: 500px)
+  and (orientation: landscape) {
+
+  .site-header {
+    min-height: 60px;
+    padding: 8px 5%;
+    flex-wrap: nowrap;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .navigation {
+    order: initial;
+    width: auto;
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .theme-button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .site-footer {
+    padding: 15px 5%;
+    flex-direction: row;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITÉ TACTILE
+========================================= */
+
+@media (hover: none) {
+  .nav-link:hover,
+  .project-card:hover,
+  .primary-button:hover,
+  .secondary-button:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   MENU DÉROULANT MOBILE
+========================================= */
+
+/* Bouton hamburger caché sur ordinateur */
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  font-size: 23px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.menu-toggle:hover {
+  border-color: var(--color-purple);
+  color: var(--color-purple-light);
+}
+
+/* Téléphones et petites tablettes */
+
+@media (max-width: 767px) {
+  .site-header {
+    position: relative;
+    z-index: 50;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .theme-button {
+    flex-shrink: 0;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    order: initial;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  }
+
+  .navigation.is-open {
+    display: flex;
+    animation: menu-appear 0.2s ease both;
+  }
+
+  .navigation .nav-link {
+    display: block;
+    padding: 15px;
+    font-size: 14px;
+    border-radius: 7px;
+  }
+
+  .navigation .nav-link:hover,
+  .navigation .nav-link.router-link-active {
+    background: var(--surface-hover);
+    color: var(--color-purple-light);
+  }
+}
+
+/* Téléphone horizontal */
+
+@media (max-width: 950px)
+  and (max-height: 500px)
+  and (orientation: landscape) {
+
+  .site-header {
+    flex-wrap: nowrap;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: auto;
+    right: 5%;
+    width: 240px;
+    order: initial;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .navigation.is-open {
+    display: flex;
+    animation: menu-appear 0.2s ease both;
+  }
+
+  .navigation .nav-link {
+    padding: 12px;
+  }
+}
+
+/* Animation d'ouverture */
+
+@keyframes menu-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   ANIMATIONS
+   1. Transition entre les pages
+   2. Apparition au scroll (classe .reveal)
+========================================= */
+
+/* 1. Transition de page (config dans nuxt.config.ts) */
+
+.page-enter-active {
+  transition:
+    opacity 0.45s ease,
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-leave-active {
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+.page-leave-to {
+  opacity: 0;
+  translate: 0 -10px;
+}
+
+/* 2. Apparition au scroll
+   - L'animation est mise en pause tant que l'élément n'est pas visible
+     (elle reste sur son état de départ : transparent et décalé vers le bas).
+   - Le plugin app/plugins/reveal.client.ts ajoute .is-visible au bon moment.
+   - Sans JavaScript, les éléments restent visibles. */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+@media (scripting: enabled) {
+  .reveal {
+    animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+    animation-play-state: paused;
+  }
+
+  .reveal.is-visible {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation-delay: 0s !important;
+  }
+}
+
+
+/* =========================================
+   3. HEADER INTELLIGENT
+   (classes ajoutées par AppHeader.vue)
+========================================= */
+
+.site-header {
+  transition:
+    background 0.3s ease,
+    min-height 0.3s ease,
+    box-shadow 0.3s ease,
+    -webkit-backdrop-filter 0.3s ease,
+    backdrop-filter 0.3s ease,
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  /* Dès qu'on scrolle : header plus fin, fond flouté */
+  .site-header.is-scrolled {
+    min-height: 64px;
+    background: color-mix(in srgb, var(--background) 82%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px var(--shadow);
+  }
+
+  /* En descendant : le header se cache, il revient en remontant */
+  .site-header.is-hidden {
+    translate: 0 -100%;
+  }
+}
